@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CheckAccLQKhoaBakhi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b0f17;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:430px;background:#151b26;border:1px solid #293244;border-radius:22px;padding:28px;box-shadow:0 15px 50px #0008}
+.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#6c5ce7,#00cec9);display:grid;place-items:center;font-size:28px;font-weight:800;margin:auto}
+h1{text-align:center;margin:16px 0 6px;font-size:25px}.sub{text-align:center;color:#9da8ba;font-size:14px;margin-bottom:25px}
+label{display:block;color:#cbd3df;font-size:14px;margin-bottom:8px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #344052;background:#0e141e;color:white;outline:none;font-size:15px}
+input:focus{border-color:#7c6cff}
+button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#6c5ce7,#00b894);color:white;font-weight:700;font-size:15px;cursor:pointer}
+.result{margin-top:18px;padding:15px;border-radius:12px;background:#0e141e;border:1px solid #293244;display:none}
+.note{margin-top:18px;color:#7f8a9c;font-size:12px;line-height:1.5;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">K</div>
+  <h1>CheckAccLQKhoaBakhi</h1>
+  <div class="sub">Công cụ kiểm tra tài khoản Liên Quân</div>
+
+  <label for="account">Tên tài khoản</label>
+  <input id="account" type="text" placeholder="Nhập tên tài khoản..." autocomplete="off">
+  <button onclick="checkAcc()">KIỂM TRA</button>
+
+  <div id="result" class="result"></div>
+  <div class="note">Bản an toàn: không yêu cầu hoặc lưu mật khẩu và không tự động thử đăng nhập tài khoản.</div>
+</div>
+
+<script>
+function checkAcc(){
+  const account=document.getElementById("account").value.trim();
+  const result=document.getElementById("result");
+  result.style.display="block";
+  if(!account){
+    result.textContent="⚠️ Vui lòng nhập tên tài khoản.";
+    return;
+  }
+  result.innerHTML="✅ Đã nhận tài khoản <b>"+escapeHtml(account)+"</b>.<br><br>Trạng thái: Chưa thể xác minh đăng nhập bằng trang HTML này.";
+}
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+}
+</script>
+</body>
+</html>
